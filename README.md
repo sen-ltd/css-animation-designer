@@ -45,3 +45,11 @@ app.js        ← UI グルー（state 編集 → keyframes.js → <style> 注�
 ## ライセンス
 
 MIT. See [LICENSE](./LICENSE).
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/css-animation-designer/
+- 📝 記事: https://qiita.com/sen-ltd/items/2ea3bc1bb1eb6dda0a2d
+- 📝 dev.to: https://dev.to/sendotltd/a-visual-css-keyframes-editor-in-500-lines-plus-the-same-animation-wont-restart-trap-and-how-23o
+<!-- /sen-publish:links -->
