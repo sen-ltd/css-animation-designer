@@ -1,0 +1,12 @@
+{
+  "name": "css-animation-designer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Visual CSS @keyframes editor with live preview. Edit keyframe percentages, transforms, opacity, and colors on a timeline; get the generated CSS to copy. Vanilla JS, no build step.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Animation Designer</title>
+    <meta name="description" content="Visual CSS @keyframes editor with live preview. Edit keyframe stops, transforms, opacity, and colors on a timeline; copy the generated CSS. Vanilla JS, no build step." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>CSS Animation Designer</h1>
+      <p class="subtitle">
+        Visual <code>@keyframes</code> editor with live preview. Edit stops on a timeline, generate the CSS, copy it into your project. ~500 lines of vanilla JS, no Tailwind, no chart lib, no anything.
+      </p>
+    </header>
+
+    <main>
+      <section class="panel preview-panel">
+        <div class="preview-stage">
+          <div id="preview" class="preview"></div>
+        </div>
+        <div class="preview-controls">
+          <button id="replayBtn" class="replay">↻ Replay</button>
+          <div class="presets">
+            <span class="label">Preset:</span>
+            <button class="preset" data-preset="bounce">Bounce</button>
+            <button class="preset" data-preset="fade">Fade in</button>
+            <button class="preset" data-preset="spin">Spin</button>
+            <button class="preset" data-preset="pulse">Pulse</button>
+            <button class="preset" data-preset="shake">Shake</button>
+            <button class="preset" data-preset="slide">Slide in</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel config-panel">
+        <h2>Animation</h2>
+        <div class="config-grid">
+          <label class="field">
+            <span class="label">Name</span>
+            <input id="cfgName" type="text" value="bounce" />
+          </label>
+          <label class="field">
+            <span class="label">Duration (s)</span>
+            <input id="cfgDuration" type="number" min="0.1" max="10" step="0.1" value="1" />
+          </label>
+          <label class="field">
+            <span class="label">Easing</span>
+            <select id="cfgEasing"></select>
+          </label>
+          <label class="field">
+            <span class="label">Iterations</span>
+            <select id="cfgIterations">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="infinite" selected>infinite</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="label">Fill mode</span>
+            <select id="cfgFillMode">
+              <option value="none">none</option>
+              <option value="forwards">forwards</option>
+              <option value="backwards">backwards</option>
+              <option value="both">both</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel frames-panel">
+        <h2>Keyframes</h2>
+        <div id="framesContainer" class="frames"></div>
+        <button id="addFrameBtn" class="action">+ Add keyframe</button>
+      </section>
+
+      <section class="panel output-panel">
+        <h2>Generated CSS</h2>
+        <pre id="output" class="output"></pre>
+        <button id="copyBtn" class="copy">Copy CSS</button>
+      </section>
+
+      <footer>
+        <p>
+          Pure CSS generator in <code>keyframes.js</code> (14 tests, <code>node --test</code>). UI glue in <code>app.js</code>. Live preview uses a <code>&lt;style&gt;</code> tag injected into the document. No build step, no dependencies.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
